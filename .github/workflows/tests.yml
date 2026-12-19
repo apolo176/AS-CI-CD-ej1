@@ -20,10 +20,10 @@ jobs:
 
       - name: Ejecutar tests
         run: pytest test.py
-    
-      - name: Construir imagen
+
+      - name: Construir imagen y subir
         uses: docker/build-push-action@v7
-        with: 
+        with:
            context: .
            push:  true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/as-laboratorio8-web:latest
+           tags: ${{ vars.DOCKERHUB_USERNAME }}/as-laboratorio8-web:latest
