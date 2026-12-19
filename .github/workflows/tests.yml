@@ -25,4 +25,5 @@ jobs:
         uses: docker/build-push-action@v7
         with: 
            context: .
-           push: false
+           push:  true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/as-laboratorio8-web:latest
