@@ -20,7 +20,9 @@ jobs:
 
       - name: Ejecutar tests
         run: pytest test.py
+    
       - name: Construir imagen
         run: docker/build-push-action@v7
-          with: context: .
-                push: false
+        with: 
+           context: .
+           push: false
