@@ -20,7 +20,11 @@ jobs:
 
       - name: Ejecutar tests
         run: pytest test.py
-
+      - name: Login en Docker Hub              # ANTES de construir, en ESTE job
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Construir imagen y subir
         uses: docker/build-push-action@v7
         with:
