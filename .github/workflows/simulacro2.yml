@@ -38,6 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [test, calidad]
     steps:
+      - uses: actions/checkout@v7
       - name: Login Docker
         uses: docker/login-action@v4
         with:
