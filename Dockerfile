@@ -1,3 +1,5 @@
-FROM python:slim
-WORKDIR /code
-COPY *.py /code/
+FROM python:3.12-slim
+WORKDIR /app
+COPY *.py /app/
+RUN pip install --no-cache-dir pytest
+CMD ["pytest", "test.py"]
