@@ -1,4 +1,4 @@
-name: mi-workflow                  # nombre en la pestaña Actions
+name: Workflow-Sim2                  # nombre en la pestaña Actions
 
 on: push                           # cuándo (sección 3.1)
 
