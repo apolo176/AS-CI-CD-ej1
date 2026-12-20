@@ -21,9 +21,15 @@ jobs:
         run: pytest test.py
   calidad:
     runs-on: ubuntu-latest
+    permissions:
+      security-events: write
     steps:
       - name: Descargar el código
         uses: actions/checkout@v7
+      - name: Configurar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
       - name: Analisis
         uses: advanced-security/python-lint-code-scanning-action@v1
         with:
